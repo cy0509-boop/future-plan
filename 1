@@ -1,0 +1,43 @@
+import streamlit as st
+
+# 設定手機版網頁呈現
+st.set_page_config(page_title="未來路徑分析", layout="centered")
+
+# 加入一些簡單的 CSS 讓手機版更好看
+st.markdown("""
+    <style>
+    .main { text-align: center; }
+    .stButton>button { width: 100%; border-radius: 20px; height: 3em; background-color: #007BFF; color: white; }
+    </style>
+    """, unsafe_allow_html=True)
+
+st.title("🎓 升學志願分析站")
+st.write("你好！高一是一個關鍵的探索期，讓我們來分析你的潛力。")
+
+# --- 輸入區 ---
+st.subheader("📊 你的學習現況")
+eng_score = st.number_input("預估英文學測分數 (0-15級分)", 0, 15, 12)
+interest = st.selectbox("你最感興趣的領域", ["資工/AI", "商管/法律", "體育/數據", "醫藥/生物"])
+
+st.subheader("🏀 你的課外興趣")
+basketball_goal = st.toggle("我對職業運動（如 NBA）有高度熱情")
+
+# --- 分析邏輯 ---
+if st.button("生成手機分析報告"):
+    st.balloons()
+    st.divider()
+    
+    # 邏輯判斷
+    if interest == "資工/AI":
+        st.success("🎯 **目標建議：台大/清大 資工系**")
+        st.write("你的邏輯分析能力結合目前科技趨勢，非常有優勢。")
+    elif interest == "商管/法律":
+        st.success("🎯 **目標建議：政大/台大 商學院**")
+        if eng_score >= 14:
+            st.info("💡 你的英文能力極佳，非常適合挑戰『國際企業』或『外交』系。")
+    elif interest == "體育/數據":
+        st.success("🎯 **目標建議：運科/體大/數據分析**")
+        if basketball_goal:
+            st.write("你可以考慮將運動熱情結合『數據分析』，成為像 NBA 球隊中的戰術分析師。")
+    
+    st.info("📢 **給高一的建議：** 繼續強化英文，並在高二前累積至少 3 份與上述領域相關的學習歷程。")
